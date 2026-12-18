@@ -1,6 +1,6 @@
 {
   "name": "dsh-running-sessions",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "A live status bar in the DeepSeek Harness conversation header naming every session that is working right now: chips to jump in, waiting-for-you markers, and a full list one click away.",
   "type": "module",
   "main": "index.js",
@@ -29,7 +29,7 @@
     "dashboard"
   ],
   "engines": {
-    "dsh": ">=0.2.2-rc.1 <0.3.0"
+    "dsh": ">=0.2.2-rc.1 <0.4.0"
   },
   "scripts": {
     "pretest": "node --check index.js && node --check client.js",
