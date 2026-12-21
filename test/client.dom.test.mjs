@@ -131,18 +131,19 @@ function loadPlugin(options = {}) {
     },
   }
 
+  let loaded
   window.__DSH_RUNNING_SESSIONS_TEST__ = true
   window.__ModuleLoader__ = {
     load(def) {
-      const api = def.factory((id) => {
+      loaded = def.factory((id) => {
         if (id === 'react') return React
         throw new Error(`unexpected require: ${id}`)
       })
-      api.apply(ctx)
+      loaded.apply(ctx)
     },
   }
   window.eval(SOURCE)
-  return { container, opened, registrations, ctx, sessions, statuses, workspaces, dicts, effects }
+  return { container, opened, registrations, ctx, sessions, statuses, workspaces, dicts, effects, plugin: loaded }
 }
 
 /** Mount the registered bar into its container. */
@@ -211,6 +212,13 @@ await waitFor(() => page.chips().length > 0, 'chips')
 check('registers one header-leading entry', build.registrations.filter((entry) => entry.entry.name === 'conversation.header.leading').length === 1)
 check('entry carries an id and locale', build.registrations[0].entry.id === 'running-sessions' && build.registrations[0].entry.locale === 'running-sessions')
 check('installs the stylesheet once', document.querySelectorAll('style[data-plugin-css="dsh-running-sessions/RunningSessions.css"]').length === 1)
+check(
+  'declares the DSH 0.3.0 uiSession.sessionStatus injection',
+  Array.isArray(build.plugin?.inject) &&
+    build.plugin.inject.includes('uiSession') &&
+    build.plugin.inject.includes('uiSession.sessionStatus'),
+  JSON.stringify(build.plugin?.inject),
+)
 check(
   'two-row header layout is scoped to the mounted bar',
   (document.querySelector('style[data-plugin-css="dsh-running-sessions/RunningSessions.css"]')?.textContent ?? '').includes(

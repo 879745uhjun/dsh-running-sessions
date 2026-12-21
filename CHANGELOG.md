@@ -1,10 +1,17 @@
-## 0.2.2 — 2026-12-15
-
-- 兼容 DSH 0.3.0-rc.2（最新版）：`engines.dsh` 放宽到 `>=0.2.2-rc.1 <0.4.0`。
 # 更新日志 · Changelog
 
 本文件记录 dsh-running-sessions 的每次可见变化。版本号遵循语义化版本；此前的迭代只在本地工作区进行，
 本仓库从 0.1.0 起有可追溯的提交历史。
+
+## 0.2.3 — 2026-12-21
+
+### 修复
+
+- **DSH 0.3.0 的会话状态服务拆分**：`uiSession.sessionStatus` 不再是 `uiSession` 的普通属性，而是需要声明的独立服务。浏览器端插件的 `inject` 现在声明 `uiSession` 与 `uiSession.sessionStatus`，并在 `dsh.client.inject` 中加入 `@deepseek-ai/dsh-client-ui-session-status`。否则读取会抛出 `cannot get property "uiSession.sessionStatus" without inject`，导致顶部会话状态条（以及详情页的自检区块）整体不挂载。
+
+## 0.2.2 — 2026-12-15
+
+- 兼容 DSH 0.3.0-rc.2（最新版）：`engines.dsh` 放宽到 `>=0.2.2-rc.1 <0.4.0`。
 
 ## 0.2.1 — 2026-11-21
 

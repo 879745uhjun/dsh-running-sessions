@@ -1301,7 +1301,10 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'sessions', 'locale'],
+      // DSH 0.3.0: uiSession.sessionStatus is its own service and must be
+      // declared, otherwise reading uiSession.sessionStatus throws and the
+      // whole client plugin fails to activate (bar + self-test disappear).
+      inject: ['slots', 'sessions', 'locale', 'uiSession', 'uiSession.sessionStatus'],
       apply(ctx) {
         const sessions = ctx.get('sessions')
         if (sessions === undefined) throw new Error('running-sessions: the sessions service is unavailable')
